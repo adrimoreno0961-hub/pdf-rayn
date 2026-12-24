@@ -1,0 +1,23 @@
+# Componentes de terceros
+
+- @cantoo/pdf-lib 2.11.1: MIT
+- @pdf-lib/fontkit 1.1.1: MIT
+- pdfjs-dist 3.11.174: Apache-2.0
+- qrcode-generator 1.4.4: MIT
+- jsbarcode 3.11.6: MIT
+- jszip 3.10.1: (MIT OR GPL-3.0-or-later)
+- xlsx 0.18.5: Apache-2.0
+- docx 8.5.0: MIT
+- pptxgenjs 3.12.0: MIT
+- diff 5.2.0: BSD-3-Clause
+- mammoth 1.6.0: BSD-2-Clause
+- tesseract.js 5.1.1: Apache-2.0
+- tesseract.js-core 5.1.1: Apache-2.0
+- @tesseract.js-data/spa 1.0.0: MIT
+- @fontsource/montserrat 5.3.1: OFL-1.1
+- @fontsource/lora 5.3.1: OFL-1.1
+- @fontsource/oswald 5.3.1: OFL-1.1
+- @fontsource/caveat 5.3.1: OFL-1.1
+- @fontsource/dancing-script 5.3.1: OFL-1.1
+- @fontsource/red-hat-display 5.3.1: OFL-1.1
+- @fontsource/red-hat-text 5.3.1: OFL-1.1

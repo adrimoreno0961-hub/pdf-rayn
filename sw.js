@@ -1,0 +1,12 @@
+/* PDF Rayn: funciona sin internet. Los archivos del usuario nunca pasan por aquí, salvo los que se comparten hacia la app, que se borran al abrirlos. */
+const V='pdfrayn-e9acb9ed2c',OCR='pdfrayn-ocr-1',SH='pdfrayn-compartido';
+const FILES=["fonts/cav-b.ttf", "fonts/cav.ttf", "fonts/danc-b.ttf", "fonts/danc.ttf", "fonts/lora-b.ttf", "fonts/lora-bi.ttf", "fonts/lora-i.ttf", "fonts/lora.ttf", "fonts/mont-b.ttf", "fonts/mont-bi.ttf", "fonts/mont-i.ttf", "fonts/mont.ttf", "fonts/osw-b.ttf", "fonts/osw.ttf", "fonts/red-hat-display-latin-700-normal.woff2", "fonts/red-hat-display-latin-800-normal.woff2", "fonts/red-hat-text-latin-400-normal.woff2", "fonts/red-hat-text-latin-500-normal.woff2", "fonts/red-hat-text-latin-600-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg", "icons/maskable-512.png", "index.html", "lib/JsBarcode.all.min.js", "lib/diff.min.js", "lib/docx.js", "lib/fontkit.umd.min.js", "lib/jszip.min.js", "lib/mammoth.browser.min.js", "lib/pdf-lib.min.js", "lib/pdf.min.js", "lib/pdf.worker.min.js", "lib/pptxgen.bundle.js", "lib/qrcode.js", "lib/xlsx.full.min.js", "manifest.webmanifest"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(['./',...FILES.filter(f=>f!='index.html')].map(u=>new Request(u,{cache:'reload'}))))));
+self.addEventListener('message',e=>{if(e.data=='ya')self.skipWaiting()});
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('pdfrayn-')&&![V,OCR,SH].includes(n)).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(u.origin!=location.origin||!u.href.startsWith(self.registration.scope))return;
+ if(r.method=='POST'&&u.pathname.endsWith('/compartir')){e.respondWith((async()=>{const d=await r.formData(),c=await caches.open(SH);let i=0;for(const f of d.getAll('f'))if(f.size)await c.put('./compartido-'+Date.now()+'-'+i++,new Response(f,{headers:{'x-nombre':encodeURIComponent(f.name),'content-type':f.type||'application/octet-stream'}}));return Response.redirect('./?compartido',303)})());return}
+ if(r.method!='GET')return;
+ if(r.mode=='navigate'){e.respondWith(caches.open(V).then(c=>c.match('./')).then(x=>x||fetch(r)));return}
+ if(u.pathname.includes('/ocr/')){e.respondWith(caches.open(OCR).then(async c=>{const x=await c.match(r);if(x)return x;const n=await fetch(r);if(n.ok)await c.put(r,n.clone());return n}));return}
+ e.respondWith(caches.open(V).then(c=>c.match(r)).then(x=>x||fetch(r)))});
